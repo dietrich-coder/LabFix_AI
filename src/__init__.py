@@ -1,0 +1,1 @@
+"""LabFix AI application package."""

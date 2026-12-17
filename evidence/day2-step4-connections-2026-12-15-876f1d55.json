@@ -1,0 +1,469 @@
+{
+  "step": "Day 2 Step 4 - source and destination over HTTP without an LLM",
+  "date_europe_berlin": "2026-12-15",
+  "isolation": "Temporary SQLite database and ephemeral loopback port; synthetic examples only.",
+  "sources": [
+    {
+      "file": "examples/input_equipment.json",
+      "validated_input": {
+        "record_id": "EQUIP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_equip_001",
+        "text": "Fictional report: A tissue processor paused and displayed a warning. We recorded the warning and contacted equipment support. The cause and outcome were unknown.",
+        "record_date": null
+      },
+      "hand_written_extraction": {
+        "case_type": "equipment",
+        "equipment_type": "Tissue processor",
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": null,
+        "problem": "Tissue processor paused and displayed a warning",
+        "attempted_action": "Recorded the warning",
+        "guidance_action": null,
+        "outcome": "not_reported",
+        "root_cause": null,
+        "suspected_cause": null,
+        "escalation": "Contacted equipment support",
+        "supporting_quote": "We recorded the warning and contacted equipment support.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": null,
+        "guidance_quote": null
+      }
+    },
+    {
+      "file": "examples/input_experiment.json",
+      "validated_input": {
+        "record_id": "EXP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_exp_001",
+        "text": "Our Western blot showed missing bands. We repeated the run, but bands were still missing. We suspected a sample mix-up.",
+        "record_date": null
+      },
+      "hand_written_extraction": {
+        "case_type": "experimental",
+        "equipment_type": null,
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": "Western blot",
+        "problem": "Missing bands",
+        "attempted_action": "Repeated the run",
+        "guidance_action": null,
+        "outcome": "unresolved",
+        "root_cause": null,
+        "suspected_cause": "Sample mix-up",
+        "escalation": null,
+        "supporting_quote": "We repeated the run, but bands were still missing.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": "We suspected a sample mix-up.",
+        "guidance_quote": null
+      }
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/cases",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "cases": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/cases",
+      "request_json": {
+        "record_id": "EQUIP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_equip_001",
+        "record_date": null,
+        "review_status": "pending",
+        "case_type": "equipment",
+        "equipment_type": "Tissue processor",
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": null,
+        "problem": "Tissue processor paused and displayed a warning",
+        "attempted_action": "Recorded the warning",
+        "guidance_action": null,
+        "outcome": "not_reported",
+        "root_cause": null,
+        "suspected_cause": null,
+        "escalation": "Contacted equipment support",
+        "supporting_quote": "We recorded the warning and contacted equipment support.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": null,
+        "guidance_quote": null
+      },
+      "http_status": 201,
+      "response_json": {
+        "destination_id": 1,
+        "record_id": "EQUIP-001"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/cases/EQUIP-001",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "record_id": "EQUIP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_equip_001",
+        "record_date": null,
+        "review_status": "pending",
+        "case_type": "equipment",
+        "equipment_type": "Tissue processor",
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": null,
+        "problem": "Tissue processor paused and displayed a warning",
+        "attempted_action": "Recorded the warning",
+        "guidance_action": null,
+        "outcome": "not_reported",
+        "root_cause": null,
+        "suspected_cause": null,
+        "escalation": "Contacted equipment support",
+        "supporting_quote": "We recorded the warning and contacted equipment support.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": null,
+        "guidance_quote": null,
+        "destination_id": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/cases?q=tissue+processor+warning",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "cases": [
+          {
+            "record_id": "EQUIP-001",
+            "source_type": "synthetic_lab_report",
+            "source_reference": "synthetic_case_equip_001",
+            "record_date": null,
+            "review_status": "pending",
+            "case_type": "equipment",
+            "equipment_type": "Tissue processor",
+            "manufacturer": null,
+            "model": null,
+            "error_code": null,
+            "experimental_technique": null,
+            "problem": "Tissue processor paused and displayed a warning",
+            "attempted_action": "Recorded the warning",
+            "guidance_action": null,
+            "outcome": "not_reported",
+            "root_cause": null,
+            "suspected_cause": null,
+            "escalation": "Contacted equipment support",
+            "supporting_quote": "We recorded the warning and contacted equipment support.",
+            "root_cause_quote": null,
+            "suspected_cause_quote": null,
+            "guidance_quote": null,
+            "destination_id": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/cases",
+      "request_json": {
+        "record_id": "EXP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_exp_001",
+        "record_date": null,
+        "review_status": "pending",
+        "case_type": "experimental",
+        "equipment_type": null,
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": "Western blot",
+        "problem": "Missing bands",
+        "attempted_action": "Repeated the run",
+        "guidance_action": null,
+        "outcome": "unresolved",
+        "root_cause": null,
+        "suspected_cause": "Sample mix-up",
+        "escalation": null,
+        "supporting_quote": "We repeated the run, but bands were still missing.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": "We suspected a sample mix-up.",
+        "guidance_quote": null
+      },
+      "http_status": 201,
+      "response_json": {
+        "destination_id": 2,
+        "record_id": "EXP-001"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/cases/EXP-001",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "record_id": "EXP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_exp_001",
+        "record_date": null,
+        "review_status": "pending",
+        "case_type": "experimental",
+        "equipment_type": null,
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": "Western blot",
+        "problem": "Missing bands",
+        "attempted_action": "Repeated the run",
+        "guidance_action": null,
+        "outcome": "unresolved",
+        "root_cause": null,
+        "suspected_cause": "Sample mix-up",
+        "escalation": null,
+        "supporting_quote": "We repeated the run, but bands were still missing.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": "We suspected a sample mix-up.",
+        "guidance_quote": null,
+        "destination_id": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/cases?q=western+blot+missing+bands",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "cases": [
+          {
+            "record_id": "EXP-001",
+            "source_type": "synthetic_lab_report",
+            "source_reference": "synthetic_case_exp_001",
+            "record_date": null,
+            "review_status": "pending",
+            "case_type": "experimental",
+            "equipment_type": null,
+            "manufacturer": null,
+            "model": null,
+            "error_code": null,
+            "experimental_technique": "Western blot",
+            "problem": "Missing bands",
+            "attempted_action": "Repeated the run",
+            "guidance_action": null,
+            "outcome": "unresolved",
+            "root_cause": null,
+            "suspected_cause": "Sample mix-up",
+            "escalation": null,
+            "supporting_quote": "We repeated the run, but bands were still missing.",
+            "root_cause_quote": null,
+            "suspected_cause_quote": "We suspected a sample mix-up.",
+            "guidance_quote": null,
+            "destination_id": 2
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/cases",
+      "request_json": {
+        "record_id": "EQUIP-001",
+        "source_type": "synthetic_lab_report",
+        "source_reference": "synthetic_case_equip_001",
+        "record_date": null,
+        "review_status": "pending",
+        "case_type": "equipment",
+        "equipment_type": "Tissue processor",
+        "manufacturer": null,
+        "model": null,
+        "error_code": null,
+        "experimental_technique": null,
+        "problem": "Tissue processor paused and displayed a warning",
+        "attempted_action": "Recorded the warning",
+        "guidance_action": null,
+        "outcome": "not_reported",
+        "root_cause": null,
+        "suspected_cause": null,
+        "escalation": "Contacted equipment support",
+        "supporting_quote": "We recorded the warning and contacted equipment support.",
+        "root_cause_quote": null,
+        "suspected_cause_quote": null,
+        "guidance_quote": null
+      },
+      "http_status": 409,
+      "response_json": {
+        "error": {
+          "code": "duplicate_record",
+          "message": "The original record ID already exists."
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/cases",
+      "request_json": null,
+      "http_status": 200,
+      "response_json": {
+        "cases": [
+          {
+            "record_id": "EQUIP-001",
+            "source_type": "synthetic_lab_report",
+            "source_reference": "synthetic_case_equip_001",
+            "record_date": null,
+            "review_status": "pending",
+            "case_type": "equipment",
+            "equipment_type": "Tissue processor",
+            "manufacturer": null,
+            "model": null,
+            "error_code": null,
+            "experimental_technique": null,
+            "problem": "Tissue processor paused and displayed a warning",
+            "attempted_action": "Recorded the warning",
+            "guidance_action": null,
+            "outcome": "not_reported",
+            "root_cause": null,
+            "suspected_cause": null,
+            "escalation": "Contacted equipment support",
+            "supporting_quote": "We recorded the warning and contacted equipment support.",
+            "root_cause_quote": null,
+            "suspected_cause_quote": null,
+            "guidance_quote": null,
+            "destination_id": 1
+          },
+          {
+            "record_id": "EXP-001",
+            "source_type": "synthetic_lab_report",
+            "source_reference": "synthetic_case_exp_001",
+            "record_date": null,
+            "review_status": "pending",
+            "case_type": "experimental",
+            "equipment_type": null,
+            "manufacturer": null,
+            "model": null,
+            "error_code": null,
+            "experimental_technique": "Western blot",
+            "problem": "Missing bands",
+            "attempted_action": "Repeated the run",
+            "guidance_action": null,
+            "outcome": "unresolved",
+            "root_cause": null,
+            "suspected_cause": "Sample mix-up",
+            "escalation": null,
+            "supporting_quote": "We repeated the run, but bands were still missing.",
+            "root_cause_quote": null,
+            "suspected_cause_quote": "We suspected a sample mix-up.",
+            "guidance_quote": null,
+            "destination_id": 2
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "tissue processor warning",
+      "record_id": "EQUIP-001",
+      "destination_id": 1,
+      "outcome": "not_reported",
+      "source_reference": "synthetic_case_equip_001"
+    },
+    {
+      "query": "western blot missing bands",
+      "record_id": "EXP-001",
+      "destination_id": 2,
+      "outcome": "unresolved",
+      "source_reference": "synthetic_case_exp_001"
+    }
+  ],
+  "duplicate": {
+    "record_id": "EQUIP-001",
+    "http_status": 409,
+    "rows_before": 2,
+    "rows_after": 2,
+    "original_unchanged": true
+  },
+  "regression_suite": {
+    "command": "python -B -m pytest -v",
+    "exit_code": 0,
+    "summary": "61 passed in 8.19s",
+    "results": [
+      "tests/test_destination.py::test_store_retrieve_and_search PASSED         [  1%]",
+      "tests/test_destination.py::test_duplicate_writes_preserve_original_under_concurrency PASSED [  3%]",
+      "tests/test_destination.py::test_unauthorized_writes[None] PASSED         [  4%]",
+      "tests/test_destination.py::test_unauthorized_writes[wrong-fixture-key] PASSED [  6%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes0] PASSED [  8%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes1] PASSED [  9%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes2] PASSED [ 11%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes3] PASSED [ 13%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes4] PASSED [ 14%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes5] PASSED [ 16%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes6] PASSED [ 18%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes7] PASSED [ 19%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes8] PASSED [ 21%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes9] PASSED [ 22%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes10] PASSED [ 24%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes11] PASSED [ 26%]",
+      "tests/test_destination.py::test_rejects_invalid_payloads[changes12] PASSED [ 27%]",
+      "tests/test_destination.py::test_rejects_missing_fields_and_bad_json PASSED [ 29%]",
+      "tests/test_destination.py::test_accepts_attributed_guidance PASSED       [ 31%]",
+      "tests/test_destination.py::test_rejects_invalid_read_parameters[/health?q=one] PASSED [ 32%]",
+      "tests/test_destination.py::test_rejects_invalid_read_parameters[/cases?q=+] PASSED [ 34%]",
+      "tests/test_destination.py::test_rejects_invalid_read_parameters[/cases?q=a&q=b] PASSED [ 36%]",
+      "tests/test_destination.py::test_rejects_invalid_read_parameters[/cases/%20] PASSED [ 37%]",
+      "tests/test_destination.py::test_unavailable_database_or_key PASSED       [ 39%]",
+      "tests/test_destination.py::test_records_persist_across_service_instances PASSED [ 40%]",
+      "tests/test_destination_client.py::test_actual_http_round_trip[Case / 7? # \\u03b2] PASSED [ 42%]",
+      "tests/test_destination_client.py::test_actual_http_round_trip[.] PASSED  [ 44%]",
+      "tests/test_destination_client.py::test_actual_http_round_trip[..] PASSED [ 45%]",
+      "tests/test_destination_client.py::test_recovers_committed_write_after_lost_response PASSED [ 47%]",
+      "tests/test_destination_client.py::test_retries_once_after_confirmed_absence PASSED [ 49%]",
+      "tests/test_destination_client.py::test_final_timeout_remains_uncertain_after_lookup PASSED [ 50%]",
+      "tests/test_destination_client.py::test_inconclusive_lookup_prevents_retry[404] PASSED [ 52%]",
+      "tests/test_destination_client.py::test_inconclusive_lookup_prevents_retry[503] PASSED [ 54%]",
+      "tests/test_destination_client.py::test_lookup_with_different_payload_is_conflict PASSED [ 55%]",
+      "tests/test_destination_client.py::test_definitive_write_error_has_no_retry[401-unauthorized] PASSED [ 57%]",
+      "tests/test_destination_client.py::test_definitive_write_error_has_no_retry[409-duplicate_record] PASSED [ 59%]",
+      "tests/test_destination_client.py::test_definitive_write_error_has_no_retry[422-invalid_request] PASSED [ 60%]",
+      "tests/test_destination_client.py::test_invalid_payload_never_sent PASSED [ 62%]",
+      "tests/test_destination_client.py::test_invalid_receipt_reconciled_by_lookup PASSED [ 63%]",
+      "tests/test_input.py::test_new_valid_example[input_experiment.json-EXP-001-synthetic_lab_report-synthetic_case_exp_001] PASSED [ 65%]",
+      "tests/test_input.py::test_new_valid_example[input_equipment.json-EQUIP-001-synthetic_lab_report-synthetic_case_equip_001] PASSED [ 67%]",
+      "tests/test_input.py::test_new_valid_example[input_community.json-COMM-001-community_submission-synthetic_submission_comm_001] PASSED [ 68%]",
+      "tests/test_input.py::test_new_valid_example[input_scientific_guidance.json-GUIDE-001-scientific_guidance-synthetic_guidance_fixture_guide_001] PASSED [ 70%]",
+      "tests/test_input.py::test_valid_input PASSED                             [ 72%]",
+      "tests/test_input.py::test_missing_record_id PASSED                       [ 73%]",
+      "tests/test_input.py::test_incorrect_text_type PASSED                     [ 75%]",
+      "tests/test_input.py::test_empty_text[] PASSED                            [ 77%]",
+      "tests/test_input.py::test_empty_text[ \\t\\n] PASSED                       [ 78%]",
+      "tests/test_input.py::test_invalid_source_type PASSED                     [ 80%]",
+      "tests/test_input.py::test_invalid_date[2025-02-29] PASSED                [ 81%]",
+      "tests/test_input.py::test_invalid_date[20241215] PASSED                  [ 83%]",
+      "tests/test_input.py::test_invalid_date[2024-12-15T00:00:00] PASSED       [ 85%]",
+      "tests/test_input.py::test_missing_optional_date PASSED                   [ 86%]",
+      "tests/test_input.py::test_null_date PASSED                               [ 88%]",
+      "tests/test_input.py::test_unexpected_field PASSED                        [ 90%]",
+      "tests/test_input.py::test_malformed_json[{\"text\": }] PASSED              [ 91%]",
+      "tests/test_input.py::test_malformed_json[{\"text\": NaN}] PASSED           [ 93%]",
+      "tests/test_input.py::test_non_object_input[data0] PASSED                 [ 95%]",
+      "tests/test_input.py::test_non_object_input[None] PASSED                  [ 96%]",
+      "tests/test_input.py::test_non_object_input[record] PASSED                [ 98%]",
+      "tests/test_input.py::test_non_object_input[123] PASSED                   [100%]"
+    ]
+  }
+}

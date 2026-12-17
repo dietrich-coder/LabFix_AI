@@ -1,0 +1,6 @@
+{
+  "record_id": "GUIDE-001",
+  "source_type": "scientific_guidance",
+  "source_reference": "synthetic_guidance_fixture_guide_001",
+  "text": "Synthetic scientific guidance fixture for input validation only. When documenting an unexpected result, record the observation separately from any suspected cause and label unresolved questions."
+}

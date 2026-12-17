@@ -1,0 +1,7 @@
+{
+  "record_id": "LAB-001",
+  "source_type": "synthetic_lab_report",
+  "source_reference": "case_001",
+  "text": "Our HPLC displayed a high-pressure warning. We replaced a consumable, but the problem persisted. We contacted a service engineer.",
+  "record_date": "2026-12-15"
+}
