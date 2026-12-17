@@ -1,4 +1,4 @@
-Day 4 offline evaluation | Proposed references require human approval. No OpenAI responses.
+﻿Day 4 offline evaluation | Proposed references require human approval. No OpenAI responses.
 15 unique valid IDs, 15 matching 17-field references, 1 expected rejection.
 load_input and validate_output checked saved files including exact quote matches.
 python -m pytest -v | Sandbox run 76 passed, 56 permission errors, 2 warnings. Outside sandbox 132 passed in 7.89s.
