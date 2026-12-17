@@ -1,0 +1,6 @@
+{
+  "record_id": "EXP-002",
+  "source_type": "synthetic_lab_report",
+  "source_reference": "synthetic_day4_EXP-002",
+  "text": "Synthetic report: In Western blotting, two lanes were missing from the exported image. We suspected a loading error. Image review established that cropping hid both lanes. Re-exporting the full frame restored both lanes."
+}

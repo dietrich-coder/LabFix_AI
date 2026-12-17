@@ -1,0 +1,6 @@
+{
+  "record_id": "EQUIP-002",
+  "source_type": "synthetic_lab_report",
+  "source_reference": "synthetic_day4_EQUIP-002",
+  "text": "Synthetic report: The tissue processor showed no run logs. Refreshing the list did nothing. Clearing the date filter restored all logs. Audit review confirmed the wrong date range had hidden the logs."
+}

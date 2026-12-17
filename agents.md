@@ -10,12 +10,12 @@ Equipment examples include tissue processors, HPLC instruments, microtomes, and 
 
 - **Implemented** — Python and Pydantic load and validate one local UTF-8 JSON record at a time. The source enum accepts `synthetic_lab_report`, `simulated_forum_post`, `manufacturer_documentation`, `scientific_guidance`, and `community_submission`. Valid and rejected examples, regression tests, and sanitized input-validation evidence are available.
 - **Implemented destination** — The loopback FastAPI service authenticates and validates writes, stores cases in SQLite, and provides health checks, exact-ID reads, and deterministic filtering. The HTTP client validates responses and reconciles uncertain writes.
-- **Planned Week 3 integration** — Validate local JSON in Python, use the OpenAI API for one structured information extraction task per eligible record, validate the response in Python, and deliver the validated record over HTTP to a separate loopback FastAPI REST service backed by SQLite. Python controls routing and error handling.
-- **Planned retrieval and optional extension** — Search uses deterministic retrieval over stored records without an additional LLM call. A direct submission interface is optional after the mandatory integration works.
+- **Implemented Week 3 integration** — Validate local JSON in Python, use the OpenAI API for one structured information extraction task per eligible record, validate the response in Python, and deliver the validated record over HTTP to a separate loopback FastAPI REST service backed by SQLite. Python controls routing and error handling.
+- **Implemented retrieval and optional extension** — Search uses deterministic retrieval over stored records without an additional LLM call. A direct submission interface is optional after the mandatory integration works.
 
 ## System Contracts
 
-Follow [contracts.md](contracts.md). Contract A defines the implemented input format, Contract B defines planned extraction, and Contract C defines destination behavior for the implemented service and client. The diagram and trust boundaries are in [README.md](README.md#planned-system-flow-and-trust-boundaries).
+Follow [contracts.md](contracts.md). Contract A defines the implemented input format, Contract B defines implemented extraction, and Contract C defines destination behavior for the implemented service and client. The diagram and trust boundaries are in [README.md](README.md#planned-system-flow-and-trust-boundaries).
 
 - **A — Input.** Apply strict validation, reject invalid records before extraction, and preserve the original text and metadata. Clearly label synthetic guidance fixtures. Verify the publisher and citation for public guidance.
 - **B — LLM extraction.** Treat source text as untrusted data. Extract only what the source says. Keep attempted actions, official guidance, reported established causes, and explicitly suspected causes in their respective fields. Use null or the approved categories for missing details. Validate the response, including exact supporting quotes, before delivery.
@@ -25,9 +25,9 @@ Follow [contracts.md](contracts.md). Contract A defines the implemented input fo
 
 | Role | Technology and status |
 |---|---|
-| Source and validation | Local UTF-8 JSON, Python, and Pydantic validate inputs and destination data. Validation against original text after extraction is planned. |
-| Testing | pytest covers input validation, destination behavior, and the HTTP client. Extraction and end-to-end coverage are planned. |
-| Extraction and controller | The single OpenAI extraction task and full Python orchestration are planned. The destination client uses `python-dotenv` and `requests`. |
+| Source and validation | Local UTF-8 JSON, Python, and Pydantic validate inputs and destination data. Python also validates extraction against the original text. |
+| Testing | pytest covers input validation, destination behavior, and the HTTP client. Extraction and loopback integration tests include offline replay and mock data. |
+| Extraction and controller | Python orchestrates one OpenAI extraction per eligible record. The destination client uses `python-dotenv` and `requests`. |
 | Mock destination | The loopback service uses FastAPI, Uvicorn, and SQLite via Python's `sqlite3`. |
 
 ## Repository Map
@@ -40,8 +40,8 @@ Follow [contracts.md](contracts.md). Contract A defines the implemented input fo
 | Existing | `evidence/` for sanitized input validation and Day 2 source-to-destination HTTP verification without an LLM |
 | Existing | `destination/app.py`, `src/destination_schema.py`, and `src/destination_client.py` for the service, shared models, and HTTP client |
 | Existing | `.env.example`, `tests/conftest.py`, `tests/test_destination.py`, and `tests/test_destination_client.py` for configuration and destination tests |
-| Planned | `src/llm_transform.py`, `src/output_validation.py`, `src/integration.py`, `prompts/` |
-| Planned | Extraction and end-to-end integration tests under `tests/` |
+| Existing | `src/llm_transform.py`, `src/output_validation.py`, `src/integration.py`, `prompts/` |
+| Existing | Extraction and end-to-end integration tests under `tests/` |
 
 ## Commands to Run and Test
 
@@ -63,7 +63,13 @@ Start the destination in a separate terminal after configuring the local write k
 python -m uvicorn destination.app:app --host 127.0.0.1 --port 8000
 ```
 
-The full integration command is planned.
+Use the offline assessment command while course credits are exhausted. It uses isolated storage and no live OpenAI requests.
+
+```text
+python -m pytest tests/test_integration.py -k day4 -q -s
+```
+
+The following live integration command requires funding and may write to the configured destination.
 
 ```text
 python -m src.integration examples/input_valid.json
@@ -87,7 +93,7 @@ python -m src.integration examples/input_valid.json
 | Destination API failure | Record the failure and retry only when safe under Contract C. Check the original ID after an uncertain write. Report uncertain delivery if lookup is inconclusive. |
 | Duplicate source record | Preserve the existing row and create no additional row. |
 
-The input suite covers the first two scenarios. The destination and HTTP client suites cover API failures and duplicate delivery. Invalid LLM JSON and missing LLM fields require tests when extraction is implemented. Preserve credential-free evidence of successful and failed processing.
+The input suite covers the first two scenarios. The destination and HTTP client suites cover API failures and duplicate delivery. Integration tests cover malformed JSON and missing LLM fields. Preserve credential-free evidence of successful and failed processing.
 
 ## Definition of Done
 
@@ -103,7 +109,7 @@ The input suite covers the first two scenarios. The destination and HTTP client 
 ## Rules for Handling Secrets
 
 - Use synthetic or appropriately sourced public material. Exclude confidential data and credentials from examples, prompts, and evidence.
-- Configure the destination URL and write key with `LABFIX_DESTINATION_URL` and `LABFIX_DESTINATION_API_KEY`. `OPENAI_API_KEY` and `OPENAI_MODEL` are reserved for planned extraction. Store credentials in environment variables or an ignored local `.env`. Keep credentials out of Git, logs, and evidence. Use placeholders or variable names in `.env.example`.
+- Configure the destination URL and write key with `LABFIX_DESTINATION_URL` and `LABFIX_DESTINATION_API_KEY`. `OPENAI_API_KEY` and `OPENAI_MODEL` configure live extraction. Store credentials in environment variables or an ignored local `.env`. Keep credentials out of Git, logs, and evidence. Use placeholders or variable names in `.env.example`.
 - Bind the mock destination to loopback and use it with approved synthetic or public data. Keep generated SQLite files and sidecars out of version control.
 
 ## Rules for Changing Files

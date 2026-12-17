@@ -83,6 +83,8 @@ def run(path):
             for issue in error.errors(include_input=False)
             for loc in [issue["loc"]]
         )
+    except json.JSONDecodeError:
+        report["error"] = f"Malformed JSON in {stage} data"
     except (ValueError, OSError, IndexError):
         report["error"] = f"Invalid {stage} data or unreadable file"
     report["stage"] = stage

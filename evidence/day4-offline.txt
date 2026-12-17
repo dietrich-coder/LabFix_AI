@@ -1,0 +1,21 @@
+Day 4 offline evaluation | Proposed references require human approval. No OpenAI responses.
+15 unique valid IDs, 15 matching 17-field references, 1 expected rejection.
+load_input and validate_output checked saved files including exact quote matches.
+python -m pytest -v | Sandbox run 76 passed, 56 permission errors, 2 warnings. Outside sandbox 132 passed in 7.89s.
+
+evaluation/day4/inputs/EQUIP-002.json | EQUIP-002 | synthetic_lab_report | resolved | A and B passed
+evaluation/day4/inputs/EQUIP-003.json | EQUIP-003 | simulated_forum_post | partially_resolved | A and B passed
+evaluation/day4/inputs/EQUIP-004.json | EQUIP-004 | synthetic_lab_report | unresolved | A and B passed
+evaluation/day4/inputs/EQUIP-005.json | EQUIP-005 | simulated_forum_post | not_reported | A and B passed
+evaluation/day4/inputs/EQUIP-006.json | EQUIP-006 | synthetic_lab_report | not_reported | A and B passed
+evaluation/day4/inputs/EXP-002.json | EXP-002 | synthetic_lab_report | resolved | A and B passed
+evaluation/day4/inputs/EXP-003.json | EXP-003 | community_submission | partially_resolved | A and B passed
+evaluation/day4/inputs/EXP-004.json | EXP-004 | simulated_forum_post | unresolved | A and B passed
+evaluation/day4/inputs/EXP-005.json | EXP-005 | synthetic_lab_report | resolved | A and B passed
+evaluation/day4/inputs/MFR-001.json | MFR-001 | manufacturer_documentation | guidance_only | A and B passed
+examples/input_community.json | COMM-001 | community_submission | not_reported | A and B passed
+examples/input_equipment.json | EQUIP-001 | synthetic_lab_report | not_reported | A and B passed
+examples/input_experiment.json | EXP-001 | synthetic_lab_report | unresolved | A and B passed
+input_invalid.json rejected as expected, missing record_id and numeric text
+examples/input_scientific_guidance.json | GUIDE-001 | scientific_guidance | guidance_only | A and B passed
+examples/input_valid.json | LAB-001 | synthetic_lab_report | unresolved | A and B passed
